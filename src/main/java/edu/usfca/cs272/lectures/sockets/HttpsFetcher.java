@@ -102,7 +102,12 @@ public class HttpsFetcher {
 	/// @see Builder#GET()
 	public static void printGetRequest(PrintWriter writer, URI uri) throws IOException {
 		String host = uri.getHost();
-		String resource = Objects.requireNonNullElse(uri.getPath(), "/");
+		String path = uri.getRawPath();
+		String query = uri.getRawQuery();
+
+		// an empty path (e.g. https://example.com) must still request "/"
+		String resource = path == null || path.isEmpty() ? "/" : path;
+		resource = query == null ? resource : resource + "?" + query;
 
 		writer.printf("GET %s HTTP/1.1\r\n", resource);
 		writer.printf("Host: %s\r\n", host);
