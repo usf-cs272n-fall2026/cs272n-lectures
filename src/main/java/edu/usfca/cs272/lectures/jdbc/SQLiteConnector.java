@@ -10,26 +10,21 @@ import java.sql.SQLException;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * This class is designed to test your database configuration. You need to have
- * a database file already created.
- *
- * @author CS 272 Software Development (University of San Francisco)
- * @version Fall 2026
- */
+/// This class is designed to test your database configuration. You need to have
+/// a database file already created.
+///
+/// @author CS 272 Software Development (University of San Francisco)
+/// @author Claude Opus 5.5 (Anthropic)
+/// @version Fall 2026
 public class SQLiteConnector {
-	/**
-	 * URI to use when connecting to database. Should be in the format:
-	 * jdbc:subprotocol:database
-	 */
+	/// URI to use when connecting to database. Should be in the format
+	/// `jdbc:subprotocol:database`.
 	public final String uri;
 
-	/**
-	 * Creates a connector to the provided database file.
-	 *
-	 * @param path path to the database properties file
-	 * @throws FileNotFoundException if unable to read database file
-	 */
+	/// Creates a connector to the provided database file.
+	///
+	/// @param path path to the database file
+	/// @throws FileNotFoundException if unable to read database file
 	public SQLiteConnector(Path path) throws FileNotFoundException {
 		if (!Files.isReadable(path)) {
 			throw new FileNotFoundException(path.toString());
@@ -38,27 +33,22 @@ public class SQLiteConnector {
 		uri = String.format("jdbc:sqlite:%s", path.normalize().toString());
 	}
 
-	/**
-	 * Attempts to connect to database.
-	 *
-	 * @return database connection
-	 * @throws SQLException if unable to establish database connection
-	 */
+	/// Attempts to connect to database.
+	///
+	/// @return database connection
+	/// @throws SQLException if unable to establish database connection
 	public Connection getConnection() throws SQLException {
 		Connection dbConnection = DriverManager.getConnection(uri);
 		dbConnection.setAutoCommit(true);
 		return dbConnection;
 	}
 
-	/**
-	 * Opens a database connection and returns a set of found tables. Will return
-	 * an empty set if there are no results.
-	 *
-	 * @param db the active database connection
-	 *
-	 * @return set of tables
-	 * @throws SQLException if unable to execute SQL
-	 */
+	/// Opens a database connection and returns a set of found tables. Will
+	/// return an empty set if there are no results.
+	///
+	/// @param db the active database connection
+	/// @return set of tables
+	/// @throws SQLException if unable to execute SQL
 	public Set<String> getTables(Connection db) throws SQLException {
 		Set<String> tables = new HashSet<>();
 		String[] types = { "TABLE" };
@@ -74,12 +64,10 @@ public class SQLiteConnector {
 		return tables;
 	}
 
-	/**
-	 * Opens a database connection, executes a simple statement, and closes the
-	 * database connection.
-	 *
-	 * @return true if all operations successful
-	 */
+	/// Opens a database connection, executes a simple statement, and closes the
+	/// database connection.
+	///
+	/// @return `true` if all operations successful
 	public boolean testConnection() {
 		boolean okay = false;
 
@@ -101,19 +89,18 @@ public class SQLiteConnector {
 		return okay;
 	}
 
-	/**
-	 * Tests whether database is accessible. If you see the message
-	 * "Connection to database established" and the tables within
-	 * your database, then your setup is correct.
-	 *
-	 * @param args unused
-	 */
+	/// Tests whether database is accessible. If you see the message "Connection
+	/// to database established." and the tables within your database, then your
+	/// setup is correct.
+	///
+	/// @param args optional name of a database file in
+	///   `src/main/resources/jdbc` to use instead of `faculty.db`
 	public static void main(String[] args) {
 		try {
 			Path base = Path.of("src", "main", "resources", "jdbc");
 			Path file = base.resolve("faculty.db");
 
-			// check for other properties file in command-line arguments
+			// check for other database file in command-line arguments
 			if (args.length > 0) {
 				file = base.resolve(args[0]);
 			}
