@@ -28,14 +28,14 @@ public class FacultyServer {
 	 */
 	public static void main(String[] args) throws Exception {
 		Path base = Path.of("src", "main", "resources", "jdbc");
-		Path properties = base.resolve("database.properties");
+		Path file = base.resolve("faculty.db");
 
 		if (args.length > 0) {
-			properties = base.resolve(args[0]);
+			file = base.resolve(args[0]);
 		}
 
 		// Attempt to connect to database and create servlet
-		SQLiteConnector connector = new SQLiteConnector(properties);
+		SQLiteConnector connector = new SQLiteConnector(file);
 		Set<String> expected = Set.of("faculty_names", "faculty_github", "faculty_courses");
 
 		// Test database connection and setup
