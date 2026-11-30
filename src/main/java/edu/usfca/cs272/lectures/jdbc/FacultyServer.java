@@ -12,20 +12,30 @@ import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.server.handler.ContextHandler;
 import org.eclipse.jetty.server.handler.DefaultHandler;
 
-/**
- * Demonstrates how to interact with a database server using JDBC and Jetty.
- *
- * @author CS 272 Software Development (University of San Francisco)
- * @version Spring 2025
- */
+/// Demonstrates how to interact with a database server using JDBC and Jetty.
+/// Starts a Jetty server on port `8080` backed by a SQLite database containing
+/// the faculty tables from the Relational Databases examples.
+///
+/// @see FacultyServlet
+/// @see SQLiteConnector
+///
+/// @author CS 272 Software Development (University of San Francisco)
+/// @author Claude Opus 5.5 (Anthropic)
+/// @version Fall 2026
 public class FacultyServer {
-	/**
-	 * Creates a database connection and Jetty server to allow users to interact
-	 * with the faculty tables from the Relational Databases examples.
-	 *
-	 * @param args first argument is used as the database.properties file if present
-	 * @throws Exception if unable to start server
-	 */
+	/// Prevents instantiation of this class, since it only provides a
+	/// [#main(String\[\])] method.
+	private FacultyServer() {
+	}
+
+	/// Creates a database connection and Jetty server to allow users to interact
+	/// with the faculty tables from the Relational Databases examples. Verifies
+	/// the `faculty_names`, `faculty_github`, and `faculty_courses` tables exist
+	/// before starting the server.
+	///
+	/// @param args the first argument, if present, is used as the database file
+	///   name within `src/main/resources/jdbc` (defaults to `faculty.db`)
+	/// @throws Exception if unable to connect to the database or start the server
 	public static void main(String[] args) throws Exception {
 		Path base = Path.of("src", "main", "resources", "jdbc");
 		Path file = base.resolve("faculty.db");
